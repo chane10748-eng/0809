@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>剪刀石頭布｜終極大對決</title>
+<style>
+:root{--bg:#10152b;--panel:#1b2342;--panel2:#252f55;--gold:#ffd166;--cyan:#69e2dc;--pink:#ff7895;--text:#f5f7ff;--muted:#aeb8d5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;color:var(--text);background:radial-gradient(circle at 15% 10%,#303d70 0,transparent 32%),radial-gradient(circle at 90% 85%,#39244e 0,transparent 30%),var(--bg);padding:28px 16px}
+main{width:min(920px,100%);margin:auto}.top{text-align:center;margin-bottom:22px}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:3px;font-size:.78rem}.top h1{font-size:clamp(2rem,6vw,3.4rem);margin:8px 0 5px}.top p{color:var(--muted);margin:0}
+.card{background:linear-gradient(145deg,rgba(37,47,85,.96),rgba(24,31,59,.96));border:1px solid #ffffff18;border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 50px #0005;margin:16px 0}
+h2{font-size:1.2rem;margin:0 0 16px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;color:var(--muted);font-size:.9rem;margin-bottom:7px}input{width:100%;border:1px solid #ffffff25;background:#111832;color:white;border-radius:12px;padding:13px 14px;font:inherit;outline:none}input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #69e2dc20}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:13px 20px;font-weight:800;transition:transform .18s,filter .18s,box-shadow .18s}button:hover{transform:translateY(-3px);filter:brightness(1.08)}button:active{transform:scale(.97)}button:focus-visible{outline:3px solid white;outline-offset:3px}.primary{background:linear-gradient(110deg,var(--gold),#ffab68);color:#28203a;box-shadow:0 8px 22px #ffbd5940}.startrow{display:flex;justify-content:flex-end;margin-top:16px}.hidden{display:none!important}
+.welcome{color:var(--cyan);font-weight:700;margin:0 0 16px}.scoreboard{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;text-align:center}.score{background:#111832;border-radius:18px;padding:16px}.score .who{color:var(--muted);font-size:.9rem}.score strong{display:block;font-size:2.5rem;color:var(--gold);line-height:1.3}.versus{font-weight:900;color:var(--pink);letter-spacing:2px}.progress{display:flex;justify-content:center;gap:9px;margin:16px 0 4px}.pip{width:13px;height:13px;border-radius:50%;background:#59627f}.pip.on{background:var(--gold);box-shadow:0 0 12px #ffd16699}
+.status{text-align:center;color:var(--muted);margin:18px 0 10px;min-height:28px}.hands{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.hand{background:#111832;border:1px solid #ffffff12;border-radius:18px;padding:16px;text-align:center}.hand small{color:var(--muted)}.emoji{font-size:clamp(3rem,9vw,4.6rem);display:block;margin:8px 0;min-height:1.3em}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.choice{background:#303d68;color:white;border:1px solid #ffffff1c;padding:16px 8px}.choice .symbol{display:block;font-size:2rem;margin-bottom:4px}.choice:disabled{opacity:.45;cursor:not-allowed;transform:none}.result{text-align:center;font-size:1.12rem;font-weight:800;min-height:32px;margin:16px 0 0}.result.win{color:var(--gold)}.result.lose{color:var(--pink)}.result.draw{color:var(--cyan)}.bottomrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}.secondary{background:#ffffff14;color:white;border:1px solid #ffffff20}.rules{color:var(--muted);font-size:.9rem;line-height:1.8}.rules b{color:var(--gold)}.overlay{position:fixed;inset:0;background:#080c1bdc;display:grid;place-items:center;padding:20px;z-index:5;backdrop-filter:blur(8px)}.modal{width:min(440px,100%);text-align:center;background:linear-gradient(145deg,#303d68,#1b2342);border:1px solid #ffffff25;border-radius:26px;padding:30px;box-shadow:0 24px 80px #0009;animation:pop .35s ease}.modal .trophy{font-size:4rem}.modal h2{font-size:1.8rem;margin:8px}.modal p{color:var(--muted);line-height:1.7}.modal button{margin-top:10px}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}@keyframes bounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-12px)}}.bounce{animation:bounce .45s ease}
+footer{text-align:center;color:#7e89aa;font-size:.8rem;padding:12px}
+@media(max-width:600px){body{padding:20px 12px}.formgrid{grid-template-columns:1fr}.choices{gap:8px}.choice{padding:13px 5px}.bottomrow{align-items:stretch;flex-direction:column}.bottomrow button{width:100%}.score strong{font-size:2rem}.card{border-radius:19px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="eyebrow">ADVENTURER'S ARENA</div><h1>✊ ✋ ✌️ 猜拳大對決</h1><p>準備好展現你的猜拳實力了嗎？</p></header>
+<section class="card" id="setup">
+<h2>🧙 冒險者報到</h2>
+<div class="formgrid">
+<div><label for="playerName">你的冒險者名字</label><input id="playerName" maxlength="20" placeholder="例如：勇者小明"></div>
+<div><label for="equipment">你的專屬裝備</label><input id="equipment" maxlength="30" placeholder="例如：黃金鍵盤、魔法魔杖"></div>
+</div>
+<div class="startrow"><button class="primary" id="startBtn">進入競技場　→</button></div>
+</section>
+<section class="card hidden" id="game">
+<p class="welcome" id="welcome"></p>
+<div class="scoreboard">
+<div class="score"><span class="who" id="playerLabel">冒險者</span><strong id="playerScore">0</strong><small>勝場</small></div>
+<div class="versus">VS</div>
+<div class="score"><span class="who">🤖 電腦</span><strong id="computerScore">0</strong><small>勝場</small></div>
+</div>
+<div class="progress" aria-label="先取得三勝"><i class="pip"></i><i class="pip"></i><i class="pip"></i></div>
+<p class="status" id="status">選擇你的出拳，開始挑戰！</p>
+<div class="hands">
+<div class="hand"><small>🙋 你的出拳</small><span class="emoji" id="playerHand">❔</span></div>
+<div class="hand"><small>🤖 電腦出拳</small><span class="emoji" id="computerHand">❔</span></div>
+</div>
+<div class="choices">
+<button class="choice" data-choice="剪刀"><span class="symbol">✌️</span>剪刀</button>
+<button class="choice" data-choice="石頭"><span class="symbol">✊</span>石頭</button>
+<button class="choice" data-choice="布"><span class="symbol">✋</span>布</button>
+</div>
+<p class="result" id="result" aria-live="polite">先取得 3 勝，成為猜拳大師！</p>
+<div class="bottomrow"><span class="rules">規則：平手不計分，先拿下 <b>3 勝</b> 的一方獲勝。</span><button class="secondary" id="resetBtn">重新開始</button></div>
+</section>
+<footer>✨ 祝你好運，冒險者！ ✨</footer>
+</main>
+<div class="overlay hidden" id="finalOverlay" role="dialog" aria-modal="true" aria-labelledby="finalTitle">
+<div class="modal"><div class="trophy" id="trophy">🏆</div><h2 id="finalTitle">勝利！</h2><p id="finalText"></p><button class="primary" id="againBtn">再挑戰一次</button></div>
+</div>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const symbols = {剪刀:"✌️",石頭:"✊",布:"✋"};
+const options = ["剪刀","石頭","布"];
+let playerWins=0, computerWins=0, round=1, playerName="冒險者", equipment="";
+const setup=$("setup"), game=$("game"), overlay=$("finalOverlay");
+function start(){
+ playerName=$("playerName").value.trim()||"無名冒險者";
+ equipment=$("equipment").value.trim()||"勇氣之心";
+ playerWins=0;computerWins=0;round=1;
+ $("welcome").textContent=`歡迎勇敢的冒險者【${playerName}】！你已裝備【${equipment}】，準備迎接猜拳挑戰！`;
+ $("playerLabel").textContent=`🙋 ${playerName}`;
+ setup.classList.add("hidden");game.classList.remove("hidden");overlay.classList.add("hidden");
+ updateScore();$("playerHand").textContent="❔";$("computerHand").textContent="❔";
+ $("status").textContent="第一回合，請出拳！";setResult("選擇剪刀、石頭或布！","");
+}
+function updateScore(){
+ $("playerScore").textContent=playerWins;$("computerScore").textContent=computerWins;
+ document.querySelectorAll(".pip").forEach((p,i)=>p.classList.toggle("on",i<playerWins));
+ document.querySelectorAll(".choice").forEach(b=>b.disabled=playerWins>=3||computerWins>=3);
+}
+function setResult(msg,kind){$("result").textContent=msg;$("result").className="result"+(kind?" "+kind:"");}
+function play(choice){
+ if(playerWins>=3||computerWins>=3)return;
+ const computer=options[Math.floor(Math.random()*options.length)];
+ $("playerHand").textContent=symbols[choice];$("computerHand").textContent=symbols[computer];
+ [$("playerHand"),$("computerHand")].forEach(el=>{el.classList.remove("bounce");void el.offsetWidth;el.classList.add("bounce");});
+ let msg,kind;
+ if(choice===computer){msg="🤝 平手！這回合沒有人得分。";kind="draw";}
+ else if((choice==="剪刀"&&computer==="布")||(choice==="石頭"&&computer==="剪刀")||(choice==="布"&&computer==="石頭")){playerWins++;msg="🎉 這回合你贏了！";kind="win";}
+ else{computerWins++;msg="💥 這回合電腦贏了！";kind="lose";}
+ setResult(msg,kind);
+ $("status").textContent=`第 ${round} 回合戰況`;
+ round++;updateScore();
+ if(playerWins===3||computerWins===3){
+   document.querySelectorAll(".choice").forEach(b=>b.disabled=true);
+   setTimeout(showFinal,650);
+ } else {$("status").textContent=`第 ${round} 回合，繼續加油！`;}
+}
+function showFinal(){
+ const won=playerWins===3;
+ $("trophy").textContent=won?"🏆":"🤖";
+ $("finalTitle").textContent=won?"恭喜你，猜拳大師！":"這次由電腦獲勝！";
+ $("finalText").textContent=won?`太厲害了，${playerName}！你以 ${playerWins}：${computerWins} 擊敗電腦，成為剪刀石頭布大師！`:`電腦以 ${computerWins}：${playerWins} 獲得最終勝利。別氣餒，${playerName}，下次再來挑戰！`;
+ overlay.classList.remove("hidden");
+}
+$("startBtn").addEventListener("click",start);
+document.querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>play(b.dataset.choice)));
+$("resetBtn").addEventListener("click",()=>{game.classList.add("hidden");setup.classList.remove("hidden");overlay.classList.add("hidden");});
+$("againBtn").addEventListener("click",start);
+$("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")$("equipment").focus();});
+$("equipment").addEventListener("keydown",e=>{if(e.key==="Enter")start();});
+})();
+</script>
+</body>
+</html>
